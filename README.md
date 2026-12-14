@@ -1,25 +1,48 @@
-# TextMood
+# 😊 TextMood: Türkçe Duygu Analizi
 
-Bu çalışma, duygu analizi (sentiment analysis) yöntemleriyle metin madenciliği prensiplerini uygulamaktadır. Geliştirilen TextMood mimarisi, doğal dil verilerini işleyerek duygu durum tespiti yapmakta ve metinlerin duygusal valansını yüksek doğrulukla sınıflandırmayı amaçlamaktadır. 
+Türkçe cümleleri **pozitif, negatif veya nötr** olarak sınıflandıran, sözlük tabanlı bir duygu analizi aracı. Komut satırından çalışır. İstenirse hazır örnek cümleler üzerinde test yapılabilir.
 
-## Özellikler
-- Basit AI simülasyonu
-- Duygu skoruna göre tahmin
-- Emoji ve kısa yorum ile görsel çıktı
+![Ekran görüntüsü](screenshot.png)
 
+## ✨ Özellikler
 
-## Kullanım
-1. Python ortamında çalıştırın:
+- **Sözlük tabanlı skorlama:** Cümledeki olumlu ve olumsuz kelimeler sayılarak duygu skoru hesaplanır.
+- **İki kullanım modu:** Elle cümle girme veya `examples.txt` dosyasından rastgele örnek test etme
+- **Emoji ve kısa yorum** ile okunabilir çıktı
+- Ek kütüphane gerektirmez (yalnızca standart Python)
+
+## 🚀 Çalıştırma
+
 ```bash
+git clone https://github.com/merweplt/TextMood.git
+cd TextMood
 python main.py
+```
 
-Program sizden cümle alacak. Örnekler:
+Örnek oturum:
+
+```
+Seçiminiz: 1
 Cümle yazın: Bugün çok mutluyum!
-AI Tahmini: Pozitif 😊 - Harika hissediyorsun!
+Pozitif 😊 - Harika hissediyorsun!
 
+Seçiminiz: 1
 Cümle yazın: Üzgün hissediyorum
-AI Tahmini: Negatif 😞 - Moralin bozuk gibi...
+Negatif 😞 - Moralin bozuk gibi...
+```
 
-Cümle yazın: Merhaba
-AI Tahmini: Neutral 😐 - Normal bir gün
-Çıkmak için 'q' yazın.
+## 📁 Proje Yapısı
+
+```
+TextMood/
+├── main.py         # Menü ve kullanıcı etkileşimi
+├── utils.py        # analyze_mood(): sözlük tabanlı skorlama
+└── examples.txt    # Test için örnek cümleler
+```
+
+## 📌 Geliştirme Planı
+
+Bu proje, duygu analizinin temel mantığını kural tabanlı bir yaklaşımla gösterir. Sonraki adımlar:
+
+- [ ] Kelime listelerini genişletmek ve olumsuzluk eklerini ("mutlu değilim") ele almak
+- [ ] Etiketli bir Türkçe veri setiyle makine öğrenmesi modeli (TF-IDF + Logistic Regression) eğitip kural tabanlı yöntemle karşılaştırmak

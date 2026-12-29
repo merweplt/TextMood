@@ -4,6 +4,7 @@ Bugün heyecanlıyım
 Sevinçliyim ve her şey yolunda
 İyiyim, her şey güzel
 Harika bir gün geçiriyorum
+Mutsuz değilim
 Sevinçliyim, çok keyifliyim
 
 # Negatif Cümleler
@@ -12,6 +13,8 @@ Bugün sinirliyim
 Korkmuş ve endişeliyim
 Kötüyüm, moralim bozuk
 Mutsuz hissediyorum
+Bugün mutlu değilim
+Bu filmi sevmedim
 Kahroldum, her şey kötü
 
 # Nötr Cümleler

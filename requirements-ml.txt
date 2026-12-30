@@ -1,0 +1,4 @@
+# Yalnızca model için gerekir (Python 3.11+); kurallar bunlar olmadan da çalışır.
+scikit-learn==1.9.1
+joblib==1.6.0
+pandas==3.1.2  # yalnızca train_model.py

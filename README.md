@@ -1,6 +1,6 @@
 # 😊 TextMood: Türkçe Duygu Analizi
 
-Türkçe cümleleri **pozitif, negatif veya nötr** olarak sınıflandıran, sözlük tabanlı bir duygu analizi aracı. Komut satırından çalışır. İstenirse hazır örnek cümleler üzerinde test yapılabilir.
+Türkçe cümleleri **pozitif, negatif veya nötr** olarak sınıflandıran, bir duygu analizi aracı. İki yöntemi yan yana gösterir: elle yazılmış **kurallar** ve yaklaşık 436 bin cümleyle eğitilmiş bir **makine öğrenmesi modeli**. Komut satırından çalışır. İstenirse hazır örnek cümleler üzerinde test yapılabilir.
 
 ![Ekran görüntüsü](screenshot.png)
 
@@ -11,7 +11,8 @@ Türkçe cümleleri **pozitif, negatif veya nötr** olarak sınıflandıran, sö
 - **Türkçe harfler:** Büyük I/İ harfleri doğru küçültülür ("İYİYİM" → "iyiyim").
 - **İki kullanım modu:** Elle cümle girme veya `examples.txt` dosyasından rastgele örnek test etme
 - **Emoji ve kısa yorum** ile okunabilir çıktı
-- Ek kütüphane gerektirmez (yalnızca standart Python)
+- **Makine öğrenmesi modeli:** TF-IDF (kelime ve harf grupları) + Logistic Regression, tahminin olasılığıyla birlikte
+- Kurallar ek kütüphane gerektirmez; model için scikit-learn gerekir
 
 ## 🚀 Çalıştırma
 
@@ -21,20 +22,25 @@ cd TextMood
 python main.py
 ```
 
+Model tahminini de görmek için (Python 3.11 veya üstü):
+
+```bash
+pip install -r requirements-ml.txt
+python main.py
+```
+
 Örnek oturum:
 
 ```
 Seçiminiz: 1
-Cümle yazın: Bugün çok mutluyum!
-Pozitif 😊 - Harika hissediyorsun!
-
-Seçiminiz: 1
-Cümle yazın: Üzgün hissediyorum
-Negatif 😞 - Moralin bozuk gibi...
+Cümle yazın: Kargo geç geldi, ürün de kırık çıktı
+Kurallar: Nötr 😐 - Normal bir gün
+Model:    Negatif (%97 emin)
 
 Seçiminiz: 1
 Cümle yazın: Mutlu değilim
-Negatif 😞 - Moralin bozuk gibi...
+Kurallar: Negatif 😞 - Moralin bozuk gibi...
+Model:    Pozitif (%57 emin)
 ```
 
 Testleri çalıştırmak için:
@@ -49,14 +55,40 @@ python -m unittest
 TextMood/
 ├── main.py         # Menü ve kullanıcı etkileşimi
 ├── utils.py        # analyze_mood(): sözlük ve olumsuzluk kuralları
-├── test_utils.py   # Testler
+├── ml_model.py     # Eğitilmiş modeli yükler ve tahmin yapar
+├── train_model.py  # Eğitim ve karşılaştırma
+├── model/          # Eğitilmiş model ve ölçüm sonuçları
+├── test_*.py       # Testler
 └── examples.txt    # Test için örnek cümleler
+```
+
+## 📊 Karşılaştırma
+
+Eğitimde kullanılmayan 48.839 cümlede sonuçlar ([`model/metrics.json`](model/metrics.json)):
+
+| Ölçüm | Kurallar | Model |
+|---|---|---|
+| Doğruluk | %63,5 | **%94,1** |
+| Macro F1 | 0,557 | **0,911** |
+| Film ve otel yorumları (HUMIR) | %49,9 | **%89,1** |
+| Ürün yorumları | %46,1 | **%93,3** |
+| Mağaza yorumları | %36,3 | **%89,1** |
+| Tweetler | %6,7 | **%68,0** |
+
+**Sonuçları okurken:**
+- Nötr cümlelerin neredeyse tamamı Vikipedi'den geliyor ve ayırt etmesi kolay. Bu, genel doğruluğu yükseltir; yorum ve tweet satırları daha gerçekçi bir ölçüdür.
+- Model yorumlardan öğrendiği için kısa günlük cümlelerde zayıftır. Kurallar için yazılan 20 test cümlesinin yalnızca 11'ini bildi; "Mutlu değilim" ve "Üzgün hissediyorum" cümlelerinde yanıldı. Bu yüzden program iki sonucu da gösterir.
+
+### Modeli yeniden eğitmek
+
+[Turkish Sentiment Dataset](https://huggingface.co/datasets/winvoker/turkish-sentiment-analysis-dataset) (winvoker, CC BY-SA 4.0) sayfasından `train.csv` ve `test.csv` dosyalarını `data/` klasörüne indirin. Veri depoya eklenmemiştir. Eğitim birkaç dakika sürer.
+
+```bash
+python train_model.py data/
 ```
 
 ## 📌 Geliştirme Planı
 
-Bu proje, duygu analizinin temel mantığını kural tabanlı bir yaklaşımla gösterir. Sonraki adımlar:
-
 - [x] Kelime listelerini genişletmek ve olumsuzluk eklerini ("mutlu değilim") ele almak
 - [ ] "Ne mutlu ne üzgün" gibi kalıpları ve kinayeyi ele almak
-- [ ] Etiketli bir Türkçe veri setiyle makine öğrenmesi modeli (TF-IDF + Logistic Regression) eğitip kural tabanlı yöntemle karşılaştırmak
+- [x] Etiketli bir Türkçe veri setiyle makine öğrenmesi modeli (TF-IDF + Logistic Regression) eğitip kural tabanlı yöntemle karşılaştırmak

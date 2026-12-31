@@ -1,15 +1,16 @@
 # 😊 TextMood: Türkçe Duygu Analizi
 
-Türkçe cümleleri **pozitif, negatif veya nötr** olarak sınıflandıran, bir duygu analizi aracı. İki yöntemi yan yana gösterir: elle yazılmış **kurallar** ve yaklaşık 436 bin cümleyle eğitilmiş bir **makine öğrenmesi modeli**. Komut satırından çalışır. İstenirse hazır örnek cümleler üzerinde test yapılabilir.
+Türkçe cümleleri **pozitif, negatif veya nötr** olarak sınıflandıran, bir duygu analizi aracı. İki yöntemi yan yana gösterir: elle yazılmış **kurallar** ve yaklaşık 436 bin cümleyle eğitilmiş bir **makine öğrenmesi modeli**. Tarayıcıdan veya komut satırından çalışır. İstenirse hazır örnek cümleler üzerinde test yapılabilir.
 
-![Ekran görüntüsü](screenshot.png)
+![Web ekranı: iki yöntemin sonucu yan yana](web-screenshot.jpg)
 
 ## ✨ Özellikler
 
 - **Sözlük tabanlı skorlama:** Cümledeki olumlu ve olumsuz kelimeler sayılarak duygu skoru hesaplanır.
 - **Olumsuzluğu anlar:** "Mutlu değilim", "sevmedim" ve "mutlu hissetmiyorum" negatif; "mutsuz değilim" pozitif sayılır.
 - **Türkçe harfler:** Büyük I/İ harfleri doğru küçültülür ("İYİYİM" → "iyiyim").
-- **İki kullanım modu:** Elle cümle girme veya `examples.txt` dosyasından rastgele örnek test etme
+- **Web ekranı:** Cümleyi yazınca iki yöntemin sonucu yan yana görünür; telefon boyutuna ve koyu temaya uyar
+- **Komut satırı:** Elle cümle girme veya `examples.txt` dosyasından rastgele örnek test etme
 - **Emoji ve kısa yorum** ile okunabilir çıktı
 - **Makine öğrenmesi modeli:** TF-IDF (kelime ve harf grupları) + Logistic Regression, tahminin olasılığıyla birlikte
 - Kurallar ek kütüphane gerektirmez; model için scikit-learn gerekir
@@ -19,17 +20,20 @@ Türkçe cümleleri **pozitif, negatif veya nötr** olarak sınıflandıran, bir
 ```bash
 git clone https://github.com/merweplt/TextMood.git
 cd TextMood
-python main.py
+python web.py     # tarayıcıda http://localhost:8080
+python main.py    # komut satırı sürümü
 ```
+
+Web ekranı ek kütüphane gerektirmez ve yalnızca kendi bilgisayarınızdan açılır. 8080 doluysa başka bir numara verin: `python web.py 9000`
 
 Model tahminini de görmek için (Python 3.11 veya üstü):
 
 ```bash
 pip install -r requirements-ml.txt
-python main.py
+python web.py
 ```
 
-Örnek oturum:
+Komut satırında örnek oturum:
 
 ```
 Seçiminiz: 1
@@ -53,7 +57,9 @@ python -m unittest
 
 ```
 TextMood/
-├── main.py         # Menü ve kullanıcı etkileşimi
+├── web.py          # Web sunucusu
+├── index.html      # Web ekranı
+├── main.py         # Komut satırı menüsü
 ├── utils.py        # analyze_mood(): sözlük ve olumsuzluk kuralları
 ├── ml_model.py     # Eğitilmiş modeli yükler ve tahmin yapar
 ├── train_model.py  # Eğitim ve karşılaştırma
@@ -90,5 +96,6 @@ python train_model.py data/
 ## 📌 Geliştirme Planı
 
 - [x] Kelime listelerini genişletmek ve olumsuzluk eklerini ("mutlu değilim") ele almak
+- [x] Web ekranı
 - [ ] "Ne mutlu ne üzgün" gibi kalıpları ve kinayeyi ele almak
 - [x] Etiketli bir Türkçe veri setiyle makine öğrenmesi modeli (TF-IDF + Logistic Regression) eğitip kural tabanlı yöntemle karşılaştırmak
